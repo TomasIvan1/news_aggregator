@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>news_aggregator</title>
+    <meta name="description" content="A polite Scrapy-based BBC News aggregator that exports structured news data." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <header class="hero">
+      <div class="container">
+        <div class="badge">Scrapy Project</div>
+        <h1>news_aggregator</h1>
+        <p class="subtitle">
+          A small, human-friendly crawler that collects BBC News articles into clean JSON/CSV.
+        </p>
+        <div class="cta-row">
+          <a class="button" href="../README.md">Readme</a>
+          <a class="button secondary" href="#usage">Usage</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container grid">
+          <div class="card">
+            <h2>What it extracts</h2>
+            <ul>
+              <li>Title</li>
+              <li>URL</li>
+              <li>Short summary (best effort)</li>
+              <li>Publication date (best effort)</li>
+              <li>Category / section (best effort)</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2>Polite crawling</h2>
+            <p>
+              The spider respects <code>robots.txt</code>, uses AutoThrottle, and keeps
+              concurrency conservative by default.
+            </p>
+            <p class="muted">
+              If you see <code>403</code> responses, increase <code>DOWNLOAD_DELAY</code> or retry later.
+            </p>
+          </div>
+
+          <div class="card" id="usage">
+            <h2>Usage</h2>
+            <pre><code>python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+scrapy crawl bbc_news</code></pre>
+            <p class="muted">Outputs are written into <code>outputs/</code> automatically.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt">
+        <div class="container">
+          <div class="card">
+            <h2>Why this approach</h2>
+            <p>
+              Homepages are noisy (navigation, promos, mixed content). This project focuses on
+              links found inside <code>&lt;article&gt;</code> blocks, then extracts structured fields
+              from the article page (meta tags + JSON-LD).
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <span class="muted">Made for structured crawling, not scraping everything.</span>
+      </div>
+    </footer>
+  </body>
+</html>
